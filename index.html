@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Star OS v2 </title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+
+<style type="text/css">
+/* DONT LAUGH AT MY CODE*/
+h4{
+background-color:rgba(0,0,0);
+color:white;
+position:absolute;}
+
+* { 
+transition :0.6s cubic-bezier(0.4, 1, 0.3, 1) !important;
+
+}
+@keyframes swipedown {
+  0% {
+    font-size:15px;
+  
+    opacity: 1;
+    bottom:90%;
+    left:5%;
+    
+   
+  }
+ 50%{
+ font-size:35.0px;
+ bottom:70%;
+ left:4%;}
+ 
+  
+  100% {
+    bottom:70%;
+   font-size:40px;
+   left:5%;
+  
+   
+   
+  }
+}
+.status-time-swipedown{
+animation:swipedown 0.5s;}
+@keyframes swiping{
+  0% {
+    
+  
+    opacity: 1;
+    bottom:94%;
+    left:70%;
+    
+   
+  }
+ 50%{
+ 
+ bottom:85%;
+ left:60%;}
+ 
+  
+  
+  100% {
+    bottom:85%;
+   
+   left:60%;
+  
+   
+   
+  }
+}
+.batteryicon-swiping{
+animation:swiping 0.5s;}
+
+.phone {
+  position: absolute;
+  z-index: 999;
+  bottom: 14%;
+  left: 15%;
+  height: 500px;
+  width: 250px;
+  box-shadow: none;
+ 
+ overflow:hidden;
+  border-radius: 30px;
+  border: 2px solid black;
+  transform:scale(1);
+  background-color:gray;
+}
+
+html, body {
+font-family: 'Trebuchet MS', sans-serif;
+  overscroll-behavior: none; 
+  zoom:none;
+  background-color:rgb(10,10,10);
+}
+body{
+background-color:rgb(0,0,0);
+}
+
+/* DONT LAUGH AT MY CODE*/
+.notch {
+  height: 15px;
+  width: 15px;
+  background-color: black;
+  border-radius: 60px;
+  position: absolute;
+  left: 5%;
+  bottom: 20%;
+  z-index:2000;
+}
+.dynamicisland{
+height:25px;
+width:70px;
+background-color:black;
+z-index:999;
+bottom:94%;
+left:35%;
+border-radius:30px;
+position:absolute;
+}
+.lockscreen {
+  position: absolute;
+  z-index: 598;
+  left:-1.0%;
+  bottom: -1%;
+  height: 505px;
+  width: 250px;
+  background-color: transparent;
+  border-radius: 30px;
+  border: 2px solid black;
+  backdrop-filter: blur(50px);
+ 
+  transition: z-index 0.5s, opacity 1s, color 0.5s, background-color 0.5s;
+}
+.time {
+  position: absolute;
+  left:15%;
+  font-size:70px;
+  filter:blur(0.5px);
+  font-weight:400;
+  color:rgba(255,255,255,60%);
+  bottom: 49%;
+  transition:transform 0.5s, opacity 0.5s, left 0.5s, font-size 0.5s;
+  z-index: 998;
+  text-shadow: 0 0 8px white;
+ color: white;
+ transform:scaleY(3)  scaleX(1.3) perspective(500px) rotateX(-20deg);
+ opacity:60%;
+ transform-origin:center;
+ 
+ transition:all 0.5s;
+ 
+}
+.time.active{
+transform:scaleY(2) scaleX(0.7) perspective(500px) rotateX(0deg);
+}
+
+.date {
+  position: absolute;
+  left: 7%;
+  font-size: 20px;
+  bottom: 85%;
+  z-index:590;
+  color:white;
+  transition: opacity 0.5s, bottom 0.5s , left 0.5s;
+  text-shadow: 0 0 8px white;
+  opacity:70%;
+  font-weight:700;
+  backdrop-filter:blur(90px);
+  transition:all 0.5s;
+}
+@keyframes aoding{
+0% {
+    
+    transform: scale(0.65) translateY(-60px);
+    font-weight: 100;
+    filter: brightness(0.5);
+    opacity: 0.5;
+  }
+  40% {
+  
+    transform: scale(1.1) translateY(10px);
+    filter: brightness(1.2);
+  }
+  100% {
+    
+    transform: scale(1) translateY(0);
+    font-weight: 700;
+    filter: brightness(1);
+    opacity: 1;
+  }}
+  .time.aoding{
+  animation:aoding 0.3s 
+  cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+@keyframes shrinkup{
+0% { transform: scale(1); }
+  30% { transform: scale(0.95) translateY(5px); }
+  60% { transform: scale(1.1); } 
+  100% { transform: scale(1); }
+}
+.time-shrinkup{
+animation:shrinkup 0.5s;}
+.fingerprint {
+  height: 40px;
+  width: 40px;
+ border: 3px solid rgba(255, 255, 255, 50%);
+  border-radius: 70%;
+  position: absolute;
+  z-index:1000;
+  bottom: 20%;
+  left: 42%;
+  
+  background:none;
+  opacity:100%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter:brightness(100%);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+  overflow:hidden;
+  transition: width 0.5s, height 0.5s, box-shadow 0.5s, border-color 0.5s,transform 1s;
+  
+}
+/* DONT LAUGH AT MY CODE*/
+
+.homescreen {
+  height: 500px;
+  width: 250px;
+  background-color:gray;
+  border-radius: 30px;
+  position: absolute;
+  border:2px solid black;
+  z-index:1;
+  left:-1.0%;
+  bottom:-0.1%;
+  transition:z-index 0.5s , opacity 0.5s;
+}
+.lock-button {
+  position: absolute;
+  background-color:rgb(240,230,230);
+  height: 70px;
+  width: 5px;
+  border:0.2px solid black;
+  border-radius: 0px 15px 15px 0px;
+  left: 87%;
+  bottom: 53%;
+  opacity:100%;
+  z-index:999;
+  transform:scale(100%);
+}
+.lock-button-click{
+animation:click 0.2s;
+}
+@keyframes click{
+0% {
+ width:3px;
+}
+50% {
+width:4px;
+}
+100% {
+width:6px;
+}}
+@keyframes spin {
+
+  0% {box-shadow:20px 20px 20px 5px white,20px 20px 20px 5px white;
+  background-color:white;
+  transform:scale(100%);
+  opacity:100%;}
+  50%{
+  }
+  
+  100% {box-shadow:90px 10px 20px 5px white,-90px 10px 20px 5px white;
+  background-color:white;
+  transform:scale(100%);
+  opacity:100%;}
+  
+}
+
+.fingerprint-spin {
+  animation: spin 0.3sl;
+  
+}
+@keyframes glow {
+
+  0% {
+  box-shadow:0px 0px 50px 10px gray;
+  background-color:white;
+  filter:brightness(500%);
+  opacity:100%;
+  }
+  10%{
+  box-shadow:0px 0px 20px 20px gray;
+  background-color:white;
+  
+  filter:brightness(500%);
+  }
+  40%{
+  box-shadow:0px 0px 30px 30px gray;
+  filter:brightness(500%);
+  }
+  70%{
+  box-shadow:0px 0px 40px 40px gray;
+ 
+  }
+  
+  100% {box-shadow:0px 0px 50px 30px gray;
+  background-color:white;
+  filter:brightness(500%);
+  }
+  
+}
+
+.fingerprint-glow {
+  animation: glow 0.5s;
+  
+}
+.control-center{
+position:absolute;
+z-index: -5;
+left: -1.0%;
+bottom: -1.0%;
+height: 505px;
+width: 250px;
+background-color:rgba(200,200,200,30%);
+border-radius: 30px;
+border: 2px solid black;
+opacity:0%;
+transition:opacity 0.5s , z-index 0.5s;
+transform:translateY(0%);
+backdrop-filter: blur(70px);
+      -webkit-backdrop-filter: blur(70px);
+}
+
+.brightness{
+height:40px;
+width:180px;
+border-radius:50px;
+position:absolute;
+bottom:20%;
+opacity:0%;
+background-color:rgba(250,250,250,30%);
+border:0.5px solid rgba(250,250,250,30%);
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+left:25%;
+overflow:hidden;
+}
+.auto{
+height:40px;
+width:40px;
+background-color:rgba(250,250,250,30%);
+border:0.5px solid rgba(250,250,250,30%);;
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+border-radius:50px;
+position:absolute;
+opacity:0%;
+bottom:20%;
+left:5%;
+}
+.A{
+position:absolute;
+bottom:-10%;
+left:35%;
+color:white;
+font-weight:bold;
+opacity:0%;
+}
+.brightness-percentage{
+width:0px;
+height:40px;
+opacity:0%;
+border-radius:50px 0px 0px 50px;
+background-color:white;
+}
+.control-center.show {
+opacity:100%;
+z-index:998;
+transform:translateY(0.1%);
+transition:all 0.5s;
+}
+
+.ctrl-date{
+color:white;
+font-size:30px;
+position:absolute;
+left:8%;
+bottom:75%;
+transition:left 0.5s;
+}
+.toggle{
+transition:border-color 0.5s , translate 0.5s;
+}
+.app-one{
+bottom:5%;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:10px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+position:absolute;
+background-color:rgb(36 , 138 , 71);
+background-size:cover;
+left:6%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-two{
+bottom:5%;
+background-color:white;
+position:absolute;
+height:50px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+width:50px;
+border-radius:10px;
+left:73%;
+z-index:995;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , z-index 0.5s , transform 0.3s;
+}
+.app-three{
+bottom:5%;
+background-color:white;
+position:absolute;
+height:50px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+width:50px;
+border-radius:10px;
+position:absolute;
+z-index:500;
+left:50%;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , transform 0.3s;
+}
+.app-four{
+bottom:5%;
+background-color:white;
+position:absolute;
+height:50px;
+width:50px;
+
+border-radius:10px;
+position:absolute;
+z-index:902;
+left:28%;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , transform 0.3s;
+}
+.gesture-bar{
+height:3px;
+width:100px;
+background-color:black;
+position:absolute;
+left:30%;
+bottom:1%;
+z-index:999;
+filter:invert;
+border-radius:30px;
+transition:opacity 1s , transform 1s;
+}
+.dock{
+height:60px;
+width:230px;
+background-color:white;
+opacity:50%;
+left:3.3%;
+bottom:4%;
+backdrop-filter:blur(10px);
+filter: url(#liquid-lens);
+      
+border-radius:20px;
+position:absolute;
+z-index:900;
+}
+
+button{
+height:75px;
+width:75px;
+border-radius:60px;
+position:absolute;
+font-size:30px;
+transform:scale(70%);
+
+
+border-color:white;
+background-color:lightgray;
+transition:opacity 0.1s;
+}
+
+
+
+  
+  .battery-icon{
+  width:60px;
+  height:25px;
+  position:absolute;
+  z-index:999;
+  border-radius:0px;
+  opacity:90%;
+  left:69%;
+  bottom:94%;
+  transform:scale(1.5);
+  transition:all 0.5s;
+  }
+  
+  .status-time{
+  mix-blend-mode:difference;
+  
+  color:white;
+  position:absolute;
+  z-index:999;
+  font-size:13px;
+  font-weight:500;
+  bottom:92%;
+  left:5%;
+  opacity:0%;
+  transition:all 1s;
+  
+  }
+  
+  
+  
+  .wallpaper{
+  
+ position: absolute;
+ z-index: 520;
+ left:-1%;
+ bottom: -1%;
+ height: 505px;
+ width: 250px;
+ opacity:100%;
+ background-color: transparent;
+ border-radius: 30px;
+ border: 3px solid black;
+ transition:opacity 1s;
+ }
+ .homescreen-wallpaper{
+ 
+ position: absolute;
+ z-index: 520;
+ left:-1%;
+ bottom: -1%;
+ height: 505px;
+ width: 250px;
+
+ opacity:100%;
+ background-color: transparent;
+ border-radius: 30px;
+ border: 3px solid black;
+ transition:opacity 1s , transform 0.5s;
+ }
+ .icon-app-one{
+ 
+ height:100%;
+ width:100%;
+border-radius:10px;
+ transition:all 0.3s;
+ }
+ .settings-icon{
+
+ height:100%;
+ width:100%;
+ border-radius:10px;
+background-color:rgba(255,255,255,0.2);
+
+ position:absolute;
+ transition:all 0.3s;
+ }
+.settings{
+
+bottom:5%;
+background-color:white;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:100px;
+left:73%;
+z-index:10;
+transform:scale(0);
+opacity:0%;
+pointer-events:none;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , transform 0.3s;
+}
+.settings-label{
+font-size:20px;
+position:absolute;
+bottom:83%;
+left:37%;
+font-weight:bold;
+}
+.customization-bubble{
+height:0px;
+width:0px;
+position:absolute;
+left:5%;
+bottom:60%;
+transform:scale10(0%);
+border-radius:40px;
+background-color:gray;
+transition:all 0.3s ease;
+}
+.customization-page{
+  height: 500px;
+  width: 250px;
+  background-color:white;
+  border-radius: 30px;
+  position: absolute;
+  border:3px solid black;
+  z-index:1;
+  left:-1.2%;
+  opacity:0%;
+  bottom:-0.5%;
+  transition:z-index 0.3s , opacity 0.5s;
+}
+.settings.active {
+
+pointer-events:auto;
+width:250px;
+left:0.1%;
+height:505px;
+bottom:-0.5%;
+border-radius:25px;
+z-index:990;
+transform:scale(100%);
+
+}
+.custom-label{
+font-size:20px;
+position:absolute;
+bottom:83%;
+left:30%;
+font-weight:bold;
+}
+.wallpaper-preview{
+
+height:170px;
+width:90px;
+border-radius:10px;
+position:absolute;
+bottom:45%;
+left:10%;
+background-color:gray;
+border:3px solid gray;
+transition:all 0.5s;
+}
+.wallpaper-page{
+ height: 500px;
+ width: 250px;
+ background-color: white;
+ border-radius: 30px;
+ position: absolute;
+ border:3px solid black;
+ z-index:1;
+ left:-1.2%;
+ bottom:-0.5%;
+ opacity:0%;
+ transition:z-index 0.5s , opacity 0.5s;
+}
+.walls-label{
+font-size:15px;
+position:absolute;
+bottom:85%;
+left:30%;
+font-weight:bold;
+}
+.wallone{
+height:140px;
+width:80px;
+border-radius:10px;
+position:absolute;
+bottom:55%;
+left:15%;
+z-index:2000;
+background-color:gray;
+border:3px solid gray;
+}
+.walltwo{
+height:140px;
+width:80px;
+border-radius:10px;
+position:absolute;
+bottom:55%;
+left:55%;
+background-color:gray;
+border:3px solid gray;
+}
+.wallthree{
+height:140px;
+width:80px;
+border-radius:10px;
+position:absolute;
+bottom:25%;
+left:15%;
+background-color:gray;
+border:3px solid gray;
+}
+.back-wallpage{
+
+height:30px;
+width:30px;
+opacity:50%;
+position:absolute;
+background-color:black;
+left:10%;
+bottom:87%;
+z-index:2000;
+}
+.scopewallone{
+height:0px;
+width:0px;
+position:absolute;
+bottom:0%;
+left:48%;
+border-radius:100px;
+display:flex;
+background-color:white;
+border:solid 3px black;
+transition:all 0.2s ease;
+opacity:0%;
+}
+.scopewallone.active{
+height:150px;
+width:150px;
+border-radius:10px;
+left:20%;
+bottom:5%;
+opacity:100%;
+background-color:black;
+}
+.wallonefull {
+  height: 500px;
+  width: 250px;
+  background-color:white;
+  border-radius: 30px;
+  position: absolute;
+  border:3px solid black;
+  z-index:1;
+  left:-1.2%;
+  opacity:0%;
+  bottom:-0.5%;
+  transition:z-index 0.3s , opacity 0.3s;
+}
+.fullwallpreone{
+height:100%;
+width:100%;
+border-radius:30px;
+opacity:0%;
+}
+.phone-frame{
+height:518px;
+width:268px;
+position:absolute;
+left:13%;
+bottom:12.9%;
+z-index:0;
+border-radius:40px;
+z-index:10;
+
+}
+@keyframes iosOpen {
+
+0% {
+        transform:scale(0.5) perspective(250px) rotateX(-13deg); 
+        transform-origin:center;
+        opacity: 1;
+      backdrop-filter:blur(10px);
+        border-radius:20px;
+        pointer-event:none;
+       
+    }
+    10% {
+    
+    transform:scale(0.5) perspective(250px) rotateX(-13deg);
+    
+ 
+ 
+
+ 
+    transform-origin:center;
+    opacity: 1;
+    backdrop-filter:blur(10px);
+    border-radius: 50px;
+    pointer-event:none;
+    
+    }
+    
+    30%{
+    backdrop-filter:blur(10px);
+    transform: scale(0.7) translateY(0%) perspective(250px) rotateX(-25.0deg);
+    transform-origin:center;
+    
+   
+    }
+    50% {
+    
+    transform:scale(0.8) perspective(250px) rotateX(-13deg);
+    
+    
+    
+    
+    
+    transform-origin:center;
+    opacity: 1;
+    backdrop-filter:blur(10px);
+    border-radius: 70px;
+    pointer-event:none;
+    }
+   80% {
+    
+    transform:scale(1) ;
+    
+    
+    
+    
+    
+    transform-origin:center;
+    opacity: 1;
+    backdrop-filter:blur(10px);
+    border-radius: 40px;
+    pointer-event:none;
+    }
+    100% {
+    backdrop-filter:blur(10px);
+        transform: scale(1);
+         transform-origin:center;
+        border-radius: 10px; 
+        pointer-event:none;
+        
+      
+    }
+}
+
+
+@keyframes appClose {
+  0% {
+    transform: scale(0.7);
+  transform-origin:center;
+    opacity: 1;
+    bottom:15%;
+    left:55%;
+    border-radius:50px;
+    
+   
+  }
+  0% {
+  transform: scale(0.6);
+  opacity: 1;
+
+  bottom:20%;
+  left:30%;
+  bottom:15%;
+  border-radius:50px;
+  
+  }
+  
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  
+    border-radius:10px;
+   
+  }
+}
+.app-one-appClose{
+animation:appClose 0.4s
+cubic-bezier(0.4, 0, 0.2, 1);}
+.app-one-iosOpen{
+
+  transform-origin: center; 
+  
+
+  animation: iosOpen 0.5s forwards; 
+}
+
+@keyframes unlock{
+1%{
+transform:scale(0.7) perspective(300px) rotateX(-5.0deg);
+transform-origin:center;
+border:1px solid rgba(0,0,0,0%);
+}
+100%{
+transform:scale(1);
+
+}
+}
+.homescreen-unlock{
+animation:unlock 0.4s;}
+.back-scopeone{
+height:30px;
+width:30px;
+border-radius:30px;
+background-color:gray;
+position:absolute;
+left:80%;
+z-index:2000;
+opacity:0%;
+}
+.gesture-bar.active{
+pointer-event:none;
+}
+.verifylimit{
+position:absolute;
+bottom:1%;
+left:30%;
+color:white;
+opacity:0%;
+font-size:10px;
+transition:all 0.3s;
+}
+@keyframes shake{
+0%{
+left:25%;
+opacity:100%;
+}
+25%{
+left:35%;
+}
+50%{
+left:25%;
+}
+75%{
+left:35%;
+}
+100%{
+left:25%;
+opacity:0%;
+}
+}
+.verifylimit-shake{
+animation:shake 0.4s linear;
+}
+
+.about-phone-bubble{
+ height:0px;
+ width:0px;
+ position:absolute;
+ left:4%;
+ bottom:45.0%;
+ border-radius:40px;
+ background-color:gray;
+ transform:scale(100%);
+ transition:all 0.3s ease;
+ }
+ .about-page{
+ height: 500px;
+ width: 250px;
+ background-color:white;
+ border-radius: 30px;
+ position: absolute;
+ border:3px solid black;
+ z-index:1;
+ left:-1.2%;
+ opacity:0%;
+ bottom:-0.5%;
+ transform:scale(30%);
+ transition:all 0.1s ease;
+ }
+ .about-page.active{
+ 
+transform:scale(100%);
+ z-index:999;
+ opacity:100%;
+ }
+ .about-os{
+ height:30%;
+ width:90%;
+ position:absolute;
+ border-radius:10px;
+ left:4%;
+ bottom:60%;
+border:2px solid gray;
+}
+.app-five.fiveopen{
+bottom:0%;
+left:0%;
+height:100%;
+width:100%;
+z-index:2000;
+border-radius:20px;
+}
+.app-one.oneopen{
+bottom:0%;
+left:0%;
+height:100%;
+width:100%;
+z-index:2000;
+border-radius:20px;
+}
+
+.settings.active{
+bottom:0%;
+left:0%;
+opacity:100%;
+height:100%;
+width:100%;
+z-index:2000;
+border-radius:20px;
+}
+.app-six{
+bottom:23%;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:10px;
+position:absolute;
+background-color:rgb(36 , 138 , 71);
+background-size:cover;
+left:6%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-seven{
+bottom:23%;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:10px;
+position:absolute;
+background-color:white;
+background-size:cover;
+left:73%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-eight{
+bottom:23%;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:10px;
+position:absolute;
+background-color:white;
+background-size:cover;
+left:50%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-nine{
+bottom:23%;
+position:absolute;
+height:50px;
+width:50px;
+border-radius:10px;
+position:absolute;
+background-color:rgb(96 , 238 , 71);
+background-size:cover;
+left:28%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-six.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.app-seven.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.app-eight.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.app-nine.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.containernetwork{
+height:115.0px;
+width:115.0px;
+position:absolute;
+background-color:rgba(250,250,250,0%);
+bottom:55%;
+left:5%;
+border:0.5px solid rgba(250,250,250,30%);
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+opacity:0%;
+backdrop-filter:blur(60px);
+border-radius:20px;
+}
+
+.datatogglelayout{
+height:50.5px;
+width:105px;
+background-color:rgba(50,50,50,20%);
+border:0.3px solid rgba(50,50,50);
+border-radius:20px;
+backdrop-filter:blur(15px);
+position:absolute;
+bottom:50%;
+left:3%;
+}
+.hotspottoggle{
+height:48px;
+width:50px;
+position:absolute;
+border-radius:20px 0px 0px 20px;
+background-color:rgba(50,50,50,20%);
+border:0.3px solid rgba(50,50,50);
+backdrop-filter:blur(15px);
+position:absolute;
+bottom:5%;
+left:4%;
+}
+.wifitoggle{
+height:48px;
+width:50px;
+position:absolute;
+border-radius:0px 20px 20px 0px;
+background-color:rgba(50,50,50,20%);
+border:0.3px solid rgba(50,50,50);
+backdrop-filter:blur(15px);
+position:absolute;
+bottom:5%;
+left:50%;
+}
+.phoneinfobubble{
+height:100.0px;
+bottom:37%;
+width:100.0px;
+position:absolute;
+left:4%;
+border:0.5px solid rgba(250,250,250,30%);
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+border-radius:10px;
+background-color:white;
+}
+.phonenamelabel{
+position:absolute;
+font-weight:500;
+color:black;
+bottom:62%;
+left:27%;
+}
+.socinfobubble{
+height:100.0px;
+bottom:37%;
+width:100.0px;
+position:absolute;
+left:55%;
+border:0.5px solid rgba(250,250,250,30%);
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+border-radius:10px;
+background-color:white;
+}
+.socnamelabel{
+position:absolute;
+font-weight:500;
+color:black;
+bottom:63%;
+left:15%;
+}
+.phonename{
+position:absolute;
+color:gray;
+bottom:30%;
+font-size:15px;
+left:8%;}
+.about-os-image{
+height:100%;
+width:100%;}
+.aodcutout{
+height:160px;
+width:100%;
+position:absolute;
+z-index:999;
+bottom:36%;
+left:4%;}
+.appsixicon{
+height:100%;
+width:100%;
+border-radius:10px;
+}
+.flashwidget{
+height:40px;
+width:40px;
+position:absolute;
+bottom:5%;
+left:10%;
+z-index:522;
+border-radius:10px;
+background-color:rgba(255,255,255,50%);
+backdrop-filter:blur(50px);
+}
+.camwidget{
+height:40px;
+width:40px;
+position:absolute;
+bottom:5%;
+left:75%;
+z-index:522;
+border-radius:10px;
+background-color:rgba(255,255,255,50%);
+backdrop-filter:blur(50px);
+}
+.credits{
+
+bottom:5%;
+left:3%;
+position:absolute;
+font-size:10px;
+font-weight:500;}
+.creditscontainer{
+height:40px;
+width:105px;
+position:absolute;
+box-shadow:1px 2px 10px 1px rgba(0,0,0,40%);
+bottom:25%;
+left:4%;
+border-radius:8px;
+}
+.flashlockicon{
+height:100%;
+width:100%}
+.widgetone{
+bottom:36%;
+position:absolute;
+height:110px;
+width:100px;
+border-radius:10px;
+position:absolute;
+background-color:rgb(96 , 238 , 71);
+background-size:cover;
+left:6%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.widgetone.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.app-eleven{
+bottom:48%;
+position:absolute;
+height:50px;
+width:100px;
+border-radius:10px;
+position:absolute;
+background-color:rgb(96 , 238 , 71);
+background-size:cover;
+left:50%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-twelve{
+bottom:36%;
+position:absolute;
+height:50px;
+width:100px;
+border-radius:10px;
+position:absolute;
+background-color:rgb(96 , 138 , 71);
+background-size:cover;
+left:50%;
+z-index:910;
+transition:width 0.3s , height 0.3s , bottom 0.3s , left 0.3s , opacity 0.2s , z-index 0.5s , background-color 0.5s , transform 0.3s;
+}
+.app-eleven.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+.app-twelve.active{
+bottom:0%;
+left:0%;
+width:250px;
+background-color:white;
+height:505px;
+z-index:2000;
+border-radius:25px;
+}
+#widgetoneicon,#appeighticon,#widgettwoicon{
+height:100%;
+width:100%;
+border-radius:10px;
+}
+.osdanala{
+background-color:rgb(10,10,10);
+position:absolute;
+left:35%;
+bottom:3%;
+color:white;}
+.osdanaladu{
+background-color:rgb(10,10,10);
+position:absolute;
+left:32%;
+bottom:0%;
+color:white;}
+.messageicon{
+height:100%;
+width:100%;
+}
+#iconthree{
+height:100%;
+border-radius:10px;
+width:100%
+}
+.appnineicon{
+height:100%;
+width:100%;
+border-radius:10px;
+}
+.appsevenicon{
+height:100%;
+width:100%;
+}
+#elevenicon{
+height:100%;
+border-radius:10px;
+width:100%
+}
+.earthing{
+position:absolute;
+height:12px;
+width:35px;
+left:38%;
+bottom:25%;
+opacity:50%;}
+.notification{
+font-size:10px;
+color:white;
+position:absolute;
+font-weight:bold;
+bottom:5.0%;
+left:20.0%;
+transition:all 0.5s;
+
+}
+.welcome{
+position: absolute;
+  z-index: 999;
+  left:-1.0%;
+  bottom: -1%;
+  height: 505px;
+  width: 250px;
+  background-color: transparent;
+  border-radius: 30px;
+  border: 2px solid black;
+  backdrop-filter:blur(50px);
+ 
+  transition: z-index 0.5s, opacity 1s, color 0.5s, background-color 0.5s;
+}
+#welcomeahh{
+opacity:100% !important;
+height:100%;
+filter: blur(100px);
+width:100%;}
+h5{
+position:absolute;
+color:white;
+}
+.welcometext{
+left:25%;
+font-size:30px;
+bottom:60%;}
+.osname{
+bottom:57%;
+left:34%;
+font-style:italic;
+font-size:20px;}
+.goahead{
+height:70px;
+width:70px;
+z-index:1000;
+background-color:black;
+position:absolute;
+bottom:30%;
+left:35%;}
+</style></head>
+<body>
+<p class="osdanala">Star os 2.0 beta</p>
+
+<p class="osdanaladu"></p>
+<img src="https://i.ibb.co/6k2CKmD/white.png" class="phone-frame">
+<div class="phone" id="phone">
+
+<img src="https://i.ibb.co/nqyXX54B/1000003925-removebg-preview.png" class="battery-icon" id="battery-icon" >
+<p class="percentage-in-num" id="battery"></p>
+<div class="percentage"></div>
+<div class="edgedead" id="edge"></div>
+
+<p id="status-time" class="status-time"></p>
+<div class="dynamicisland" id="dynamicisland">
+<img class="earthing" src="https://i.ibb.co/BKKXFQ6s/1778077438582.jpg">
+  <img src="https://i.ibb.co/7J8vYbXr/camera.png" class="notch" id="notch">
+  </div>
+  <div class="lockscreen" id="lockscreen" onclick="lightup()">
+  <div class="flashwidget" id="flashwidget" onclick="flashonevent()">
+  <img src="https://i.ibb.co/XkJmCvBK/1000065698-removebg-preview.png" class="flashlockicon"></div>
+  <div class="camwidget" id="camwidget">
+  <img src="https://i.ibb.co/zHhqdbDm/1000065702-removebg-preview.png" class="flashlockicon"></div>
+  <img class="aodcutout" id="aodcutout" src="https://i.ibb.co/39f3PjHq/Picsart-26-04-08-21-02-43-538.png">
+  <p class="verifylimit" id="verifylimit"> press firmly on sensor </p>
+  <img class="wallpaper" id="wallpaper" src="https://i.ibb.co/MvLF0dt/xiaomi-poco-x2-stock-wallpapers-sunset-mountain-landscape-golden-hour-popular-01-11-2024-1730491434.jpg">
+    <h1 class="time" id="time" onclick="shrinkup()"></h1>
+    <h1 class="date" id="date" onclick="shrinkup()"></h1>
+    <div class="fingerprint" id="fingerprint">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    </div>
+   
+  </div>
+  <div class="control-center" id="controlcenter">
+  <p class="notification" id="notification"> currently in beta , so its uncomplete  </p>
+  <div class="containernetwork">
+  <div class="datatogglelayout"></div>
+  <div class="hotspottoggle"></div>
+  <div class="wifitoggle"></div>
+  </div>
+  <div class="brightness" id="brightness">
+  <div class="brightness-percentage" id="brightpercentage"></div></div>
+  <div class="auto">
+  <p class="A">A</p></div>
+
+  <p class="ctrl-date" id="ctrldate"></p>
+  </div>
+
+  <div class="homescreen" id="homescreen">
+  <img class="homescreen-wallpaper" id="homewallpaper" src="https://i.ibb.co/MvLF0dt/xiaomi-poco-x2-stock-wallpapers-sunset-mountain-landscape-golden-hour-popular-01-11-2024-1730491434.jpg">
+  <div class="main-icon-page" id="mainpage">
+  </div>
+ 
+ 
+  <div class="dock" id="dock"></div>
+
+  <div class="apps" id="apps"	>
+  <div class="app-one" id="appone" onclick="appone()">
+  <img class="icon-app-one" src="https://i.ibb.co/VWytDc6L/ap-resize-1.png" id="apponeicon"> 
+  <div class="dialer" id="dialer">
+  
+  
+  </div>
+  </div>
+  <div class="app-two" id="apptwo" onclick="apptwo()">
+ <img class="settings-icon" src="https://i.ibb.co/23Y9Wyy1/IMG-20260408-072654-469.png" id="settingsicon">
+ </div>
+ <div class="settings" id="settings">
+ <img src="https://i.ibb.co/m5FYGymm/Picsart-26-01-13-16-59-08-805.png" class="about-phone-bubble" id="aboutphonebubble" onclick="aboutenter()"> 
+ <div class="about-page" id="aboutpage">
+ <div class="phoneinfobubble">
+ <p class="phonenamelabel">Phone</p>
+ 
+ </div>
+ <div class="socinfobubble">
+ <p class="socnamelabel">Processor</p>
+ 
+ </div>
+ <div class="creditscontainer">
+   <p class="credits">
+   developer : Farhan Ali
+   tiktok : FALstech
+   </p>
+   </div>
+ <div class="about-os">
+
+ <img class="about-os-image" src="https://i.ibb.co/tpJ89MJj/Picsart-26-04-08-21-00-26-502.jpg">
+ </div>
+ </div>
+
+ <p class="settings-label" id="settinglabel">settings</p>
+
+ <img src="https://i.ibb.co/m5FYGymm/Picsart-26-01-13-16-59-08-805.png" class="customization-bubble" id="custombubble" onclick="customenter()"></div>
+ 
+ <div class="customization-page" id="custompage">
+ <p class="custom-label">customization</p>
+ <img class="wallpaper-preview" id="wlpreview" src="https://i.ibb.co/B5nvXwyn/5qs-YFyx.webp" onclick="wallpaperpageenter()">
+ </div>
+ <div class="wallpaper-page" id="wallpaperpage">
+ <p class="walls-label">system wallpaper</p>
+ <img class="back-wallpage" id="backwallpage" onclick="backwallpage()" src="https://i.ibb.co/xqJYxjw4/ios-arrow-back-5.png">
+ <img class="wallone" id="wallone" src="https://i.ibb.co/B5nvXwyn/5qs-YFyx.webp" onclick="changewallone()">
+ <img class="walltwo" id="walltwo" src="https://i.ibb.co/Swf1qHV6/df243a0755fd356f5a1ff0b4086091e5.jpg" onclick="changewalltwo()">
+  <img class="wallthree" id="wallthree" src="https://i.ibb.co/hFnvb5wK/258371fb74e45b03704b404b01830138.jpg" onclick="changewallthree()">
+  <div class="scopewallone" id="scopewallone">
+  <div class="back-scopeone" id="backscopeone" onclick="backscopeone()"></div>
+ </div>
+ <div class="wallonefull" id="wallonefull">
+ <img class="fullwallpreone" src="https://i.ibb.co/B5nvXwyn/5qs-YFyx.webp"> 
+ 
+ </div>
+ 
+ </div>
+  <div class="app-three" id="appthree" onclick="appthree()">
+  <img src="https://i.ibb.co/cKqQ1bYb/1777626881999.jpg" id="iconthree"></div>
+  <div class="app-four" id="appfour" onclick="appfour()">
+  <img class="messageicon" id="messageicon" src="https://i.ibb.co/jBypHst/67416fafe5e9d-com-android-mms.png">
+  </div>
+ 
+  </div>
+  <div class="app-five" id="appfive" onclick="appfive()">
+    <img class="appfiveicon" id="appfiveicon" src="https://i.ibb.co/SD1YysVL/66d65dd26c596-com-coloros-gallery3d.png"></div>
+  <div class="app-six" id="appsix" onclick="appsix()">
+
+  <img class="appsixicon" id="appsixicon" src="https://i.ibb.co/rKgf6CXY/ap-resize-2.png">
+  </div>
+  <div class="app-seven" id="appseven" onclick="appseven()">
+   <img class="appsevenicon" id="appsevenicon" src="https://i.ibb.co/SD1YysVL/66d65dd26c596-com-coloros-gallery3d.png"></div>
+  <div class="app-eight" id="appeight" onclick="appeight()">
+  <img id="appeighticon" src="https://i.ibb.co/7NrZs8TP/5f2f40e5878f7.png"></div>
+  <div class="app-nine" id="appnine" onclick="appnine()">
+  <img class="appnineicon" id="nineicon" src="https://i.ibb.co/DH5yD7V6/images-c83de05d-5840-43.png"></div>
+  <div class="app-eleven" id="appeleven" onclick="appeleven()">
+  <img id="widgettwoicon" src="https://i.ibb.co/fz74gLyJ/Picsart-26-06-15-20-55-46-261.png">
+  
+  </div>
+  <div class="app-twelve" id="apptwelve" onclick="apptwelve()">
+  <img src="https://i.ibb.co/gZY88qr9/1777652261998.jpg" id="elevenicon"></div>
+  <div class="widgetone" id="widgetone" onclick="widgetone()">
+  <img src="https://i.ibb.co/jkv21VqN/1777453006923.jpg" id="widgetoneicon"></div>
+  
+ 
+  </div>
+ 
+  <div class="gesture-bar" id="gestureBar"></div>
+  <div class="call-screen" id="callscreen">
+  </div>
+  </div>
+</div>
+<div class="lock-button" id="lock-button" onclick="aodbutton()"></div>
+<script type="text/javascript" style="display:none !important;">
+
+let t;
+let fingerprint = document.getElementById("fingerprint");
+
+fingerprint.ontouchstart = () => {
+fingerprint.classList.remove("fingerprint-glow");
+    void fingerprint.offsetWidth;
+    fingerprint.classList.add("fingerprint-glow");
+  t = setTimeout(() => {
+    
+    document.getElementById("lockscreen").style.zIndex = "1";
+    document.getElementById("lockscreen").style.opacity = "0";
+    document.getElementById("homescreen").style.zIndex = "900";
+    document.getElementById("gestureBar").style.zIndex = "999";
+    document.getElementById("gestureBar").style.opacity = "100%";
+    document.getElementById("status-time").style.opacity = "100%";
+    document.getElementById("homescreen").classList.add("homescreen-unlock");
+  }, 300);
+  
+  const limit = document.getElementById("verifylimit")
+  limit.classList.remove("verifylimit-shake");
+  void limit.offsetWidth;
+  limit.classList.add("verifylimit-shake");
+};
+
+fingerprint.ontouchend = () => {
+  clearTimeout(t);
+};
+
+
+
+function aodbutton() {
+  const aod = document.getElementById("lock-button");
+  aod.classList.remove("lock-button-click");
+  void aod.offsetWidth;
+  aod.classList.add("lock-button-click");
+  document.getElementById("aodcutout").style.opacity = "0%";
+  const time = document.getElementById("time");
+  const date = document.getElementById("date");
+const homescreen = document.getElementById("homescreen");
+
+    void homescreen.offsetWidth;
+    homescreen.classList.remove("homescreen-unlock");
+  document.getElementById("flashwidget").style.opacity = "0%";
+  document.getElementById("camwidget").style.opacity = "0%";
+  const lock = document.getElementById("lockscreen");
+  lock.style.opacity = "100%";
+  lock.style.zIndex = "999";
+  lock.style.background = "black";
+  lock.style.color = "white";
+  document.getElementById("time").classList.add("active");
+  
+
+  document.getElementById("homescreen").style.zIndex = "1";
+  document.getElementById("gestureBar").style.zIndex = "1";
+  document.getElementById("gestureBar").style.opacity = "0%";
+  document.getElementById("wallpaper").style.opacity = "10%";
+  document.getElementById("status-time").style.opacity = "0%";
+}
+
+function lightup() {
+  const lock = document.getElementById("lockscreen");
+  document.getElementById("flashwidget").style.opacity = "100%";
+  document.getElementById("camwidget").style.opacity = "100%";
+  lock.style.opacity = "100%";
+  lock.style.zIndex = "998";
+  lock.style.backgroundColor = "rgba(0,0,0,0.2)";
+  lock.style.color = "black";
+  document.getElementById("time").classList.remove("active");
+  document.getElementById("wallpaper").style.opacity = "100%";
+  document.getElementById("aodcutout").style.opacity = "100%";
+}
+let startY = 0;
+let endY = 0;
+let touchStartedInCC = false;
+
+const phone = document.getElementById("phone");
+const controlCenter = document.getElementById("controlcenter");
+
+phone.addEventListener("touchstart", function (e) {
+  startY = e.touches[0].clientY;
+  // 
+  touchStartedInCC = e.target.closest("#controlcenter") !== null;
+});
+
+phone.addEventListener("touchend", function (e) {
+  endY = e.changedTouches[0].clientY;
+  const deltaY = startY - endY;
+
+  // 
+  if (!touchStartedInCC && deltaY < -50) {
+    controlCenter.classList.add("show");
+    document.getElementById("ctrldate").style.left = "8%";
+    document.getElementById("homescreen").style.zIndex = "1";
+    
+  document.getElementById("status-time").style.bottom = "70.0%";
+  document.getElementById("status-time").style.fontSize = "40px";
+  document.getElementById("status-time").classList.add("status-time-swipedown");
+  void document.getElementById("status-time").offsetWidth;
+  
+  const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "widgetone" , "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+  allapps.forEach(id => {
+  let app = document.getElementById(id);
+  if (app) {
+  app.style.transform = "scale(0.9)"; // 
+  }
+  });
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+    
+  }})
+  
+controlcenter.addEventListener("touchend", function (e) {
+  endY = e.changedTouches[0].clientY;
+  const deltaY = startY - endY;
+
+  // 
+  if (touchStartedInCC && deltaY > 50) {
+    controlCenter.classList.remove("show");
+    document.getElementById("status-time").classList.remove("status-time-swipedown");
+    document.getElementById("ctrldate").style.left = "40%";
+        document.getElementById("status-time").style.opacity = "100%";
+        document.getElementById("status-time").style.bottom = "92%";
+        document.getElementById("status-time").style.fontSize = "15px";
+  }
+});
+
+let startX = 0;
+const brightness = document.getElementById("brightness");
+const brightBar = document.getElementById("brightpercentage");
+
+brightness.addEventListener("touchstart", function (e) {
+  startX = e.touches[0].clientX;
+});
+
+brightness.addEventListener("touchmove", function (e) {
+  let currentX = e.touches[0].clientX;
+  let deltaX = currentX - startX;
+
+  
+  let maxWidth = brightness.offsetWidth;
+
+  
+  let newWidth = Math.min(Math.max(deltaX, 0), maxWidth);
+
+  brightBar.style.width = newWidth + "px";
+  document.getElementById("phone").style.brightness = "100%";
+
+});
+
+
+function updateTime() {
+  const now = new Date();
+  const hours = now.getHours().toString().padStart(2,'0');
+  const minutes = now.getMinutes().toString().padStart(2,'0');
+  document.getElementById("time").innerText = `${hours}:${minutes}`;
+
+  document.getElementById("status-time").innerText = `${hours}:${minutes}`;
+  const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.getElementById("date").innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+
+
+function goahead(){
+document.getElementById("welcome").style.zIndex = "10";
+
+}
+
+
+function appfive(){
+const appfive = document.getElementById("appfive");
+appfive.classList.add("active");
+
+const appsix = document.getElementById("appsix");
+appsix.classList.remove("active");
+const appeight = document.getElementById("appeight");
+appeight.classList.remove("active");
+const appnine = document.getElementById("appnine");
+appnine.classList.remove("active");
+void document.getElementById("appfive").offsetWidth;
+    document.getElementById("appfive").classList.remove("app-one-appClose");
+}
+function appsix(){
+const allapps = ["appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)";
+         
+    }
+});
+
+document.getElementById("appsixicon").style.opacity = "0%";
+document.getElementById("appsixicon").style.transform = "scale(0%)";
+
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+const appsix = document.getElementById("appsix");
+appsix.style.transform = "scale(1.1)";
+appsix.classList.add("active");
+
+document.getElementById("appsix").classList.add("app-one-iosOpen");
+void document.getElementById("appsix").offsetWidth;
+    
+}
+function appseven(){
+const allapps = ["appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine" , "widgetone" , "appeleven" , "apptwelve"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("appsevenicon").style.opacity = "0%";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+const appseven = document.getElementById("appseven");
+appseven.style.transform = "scale(1.1)";
+appseven.classList.add("active");
+
+document.getElementById("appseven").classList.add("app-one-iosOpen");
+void document.getElementById("appseven").offsetWidth;
+    
+}
+function appeight(){
+const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("appeighticon").style.opacity = "0%";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+const appeight = document.getElementById("appeight");
+appeight.style.transform = "scale(1.1)";
+appeight.classList.add("active");
+
+document.getElementById("appeight").classList.add("app-one-iosOpen");
+void document.getElementById("appeight").offsetWidth;
+   
+}
+function appnine(){
+const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("nineicon").style.opacity = "0%"
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+
+const appnine = document.getElementById("appnine");
+appnine.style.transform = "scale(1.1)";
+appnine.classList.add("active");
+
+document.getElementById("appnine").classList.add("app-one-iosOpen");
+void document.getElementById("appnine").offsetWidth;
+    
+}
+function widgetone(){
+const allapps = ["appone", "widgetone" , "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+document.getElementById("widgetoneicon").style.opacity = "0%";
+const widgetone = document.getElementById("widgetone");
+widgetone.style.transform = "scale(1.1)";
+widgetone.classList.add("active");
+
+document.getElementById("widgetone").classList.add("app-one-iosOpen");
+void document.getElementById("widgetone").offsetWidth;
+    
+}
+
+
+
+
+function appeleven(){
+const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("widgettwoicon").style.opacity = "0%";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+
+const appeleven = document.getElementById("appeleven");
+appeleven.style.transform = "scale(1.1)";
+appeleven.classList.add("active");
+
+document.getElementById("appeleven").classList.add("app-one-iosOpen");
+void document.getElementById("appeleven").offsetWidth;
+    
+}
+function apptwelve(){
+const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "widgetone" , "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("elevenicon").style.opacity = "0%";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+
+const apptwelve = document.getElementById("apptwelve");
+apptwelve.style.transform = "scale(1.1)";
+apptwelve.classList.add("active");
+
+document.getElementById("apptwelve").classList.add("app-one-iosOpen");
+void document.getElementById("apptwelve").offsetWidth;
+    
+}
+
+
+
+
+
+function appone(){
+const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "dock" , "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)";
+    }
+});
+
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+document.getElementById("appone").classList.add("app-one-iosOpen");
+const appone = document.getElementById("appone");
+appone.style.transform = "scale(1.1)";
+
+    void document.getElementById("appone").offsetWidth;
+    
+document.getElementById("apponeicon").style.opacity = "0%";
+document.getElementById("apponeicon").style.transform = "scale(0)";
+document.getElementById("appone").style.width = "250px";
+document.getElementById("appone").style.left = "0%";
+document.getElementById("appone").style.height = "502px";
+document.getElementById("appone").style.backgroundColor = "white";
+document.getElementById("appone").style.bottom = "-0.3%";
+document.getElementById("appone").style.borderRadius = "30px";
+document.getElementById("appone").style.zIndex = "2000";
+document.getElementById("apptwo").style.width = "45px";
+document.getElementById("apptwo").style.height = "45px";
+document.getElementById("appthree").style.width = "45px";
+document.getElementById("mainpage").style.transform = "scale(90%)";
+document.getElementById("appthree").style.height = "45px";
+document.getElementById("appfour").style.width = "45px";
+document.getElementById("appfour").style.height = "45px";
+document.getElementById("dialer").style.opacity = "100%";
+document.getElementById("dialer").style.borderRadius = "30px";
+
+document.getElementById("status-time").style.color = "black";
+
+
+
+document.getElementById("apptwo").style.left = "73%";
+document.getElementById("apptwo").style.bottom = "5%";
+document.getElementById("appthree").style.left = "50%";
+document.getElementById("appthree").style.bottom = "5%";
+document.getElementById("appfour").style.left = "28%";
+document.getElementById("appfour").style.bottom = "5%";
+document.getElementById("apptwo").style.zIndex = "901";
+  document.getElementById("appthree").style.zIndex = "901";
+  document.getElementById("appfour").style.zIndex = "901";
+  document.getElementById("appone").style.transform = "scale(100%)";
+  document.getElementById("apptwo").style.transform = "scale(100%)";
+  document.getElementById("appthree").style.transform = "scale(100%)";
+  document.getElementById("appfour").style.transform = "scale(100%)";
+};
+
+
+function apptwo(){
+const allapps = ["appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+document.getElementById("apptwo").style.transform = "scale(1.1)";
+document.getElementById("apptwo").classList.add("app-one-iosOpen");
+document.getElementById("settings").classList.add("app-one-iosOpen");
+void document.getElementById("settings").offsetWidth;
+    void document.getElementById("apptwo").offsetWidth;
+    
+document.getElementById("settings").classList.add("active");
+document.getElementById("custombubble").style.width = "220px";
+document.getElementById("custombubble").style.height = "50px";
+document.getElementById("aboutphonebubble").style.width = "220px";
+document.getElementById("aboutphonebubble").style.height = "50px";
+document.getElementById("settingsicon").style.opacity = "0%";
+document.getElementById("settingsicon").style.transform = "scale(0%)";
+
+document.getElementById("mainpage").style.transform = "scale(90%)";
+document.getElementById("apptwo").style.width = "250px";
+document.getElementById("apptwo").style.opacity = "0%";
+document.getElementById("apptwo").style.left = "0%";
+document.getElementById("apptwo").style.height = "495px";
+document.getElementById("apptwo").style.bottom = "1%";
+document.getElementById("apptwo").style.borderRadius = "30px";
+document.getElementById("apptwo").style.zIndex = "989";
+document.getElementById("appone").style.width = "45px";
+document.getElementById("appone").style.height = "45px";
+document.getElementById("appthree").style.width = "45px";
+document.getElementById("appthree").style.height = "45px";
+document.getElementById("appfour").style.width = "45px";
+document.getElementById("appfour").style.height = "45px";
+document.getElementById("appone").style.left = "6%";
+document.getElementById("appone").style.bottom = "5%";
+document.getElementById("appthree").style.left = "50%";
+document.getElementById("appthree").style.bottom = "5%";
+document.getElementById("appfour").style.left = "28%";
+document.getElementById("appfour").style.bottom = "5%";
+document.getElementById("appfour").style.zIndex = "901";
+  document.getElementById("appthree").style.zIndex = "901";
+  document.getElementById("appone").style.zIndex = "901";
+  document.getElementById("apptwo").style.transform = "scale(100%)";
+  document.getElementById("apptwo").style.opacity = "100%";
+};
+
+function appthree(){
+const allapps = ["appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("appthree").style.transform = "scale(1.1)";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+document.getElementById("appthree").classList.add("app-one-iosOpen");
+    void document.getElementById("appthree").offsetWidth;
+   document.getElementById("iconthree").style.opacity = "0%";
+   
+document.getElementById("mainpage").style.transform = "scale(90%)";
+document.getElementById("appthree").style.width = "250px";
+document.getElementById("appthree").style.left = "0%";
+document.getElementById("appthree").style.height = "505px";
+document.getElementById("appthree").style.bottom = "-0.3%";
+document.getElementById("appthree").style.borderRadius = "25px";
+document.getElementById("appthree").style.zIndex = "990";
+document.getElementById("apptwo").style.width = "45px";
+document.getElementById("apptwo").style.height = "45px";
+document.getElementById("appone").style.width = "45px";
+document.getElementById("appone").style.height = "45px";
+document.getElementById("appfour").style.width = "45px";
+document.getElementById("appfour").style.height = "45px";
+document.getElementById("apptwo").style.left = "73%";
+document.getElementById("apptwo").style.bottom = "5%";
+document.getElementById("appone").style.left = "6%";
+document.getElementById("appone").style.bottom = "5%";
+document.getElementById("appfour").style.left = "28%";
+document.getElementById("appfour").style.bottom = "5%";
+document.getElementById("apptwo").style.zIndex = "901";
+  document.getElementById("appfour").style.zIndex = "901";
+  document.getElementById("appone").style.zIndex = "901";
+  document.getElementById("appthree").style.transform = "scale(100%)";
+
+}
+
+
+
+function appfour(){
+const allapps = ["appone", "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+        app.style.transform = "scale(0.9)"; 
+    }
+});
+document.getElementById("messageicon").style.opacity = "0%";
+document.getElementById("appfour").style.transform = "scale(1.1)";
+document.getElementById("homewallpaper").style.transform = "scale(110%)";
+document.getElementById("appfour").classList.add("app-one-iosOpen");
+    void document.getElementById("appfour").offsetWidth;
+    
+document.getElementById("mainpage").style.transform = "scale(90%)";
+document.getElementById("appfour").style.width = "250px";
+document.getElementById("appfour").style.left = "0%";
+document.getElementById("appfour").style.height = "505px";
+document.getElementById("appfour").style.bottom = "-0.3%";
+document.getElementById("appfour").style.borderRadius = "25px";
+document.getElementById("appfour").style.zIndex = "990";
+document.getElementById("apptwo").style.width = "45px";
+document.getElementById("apptwo").style.height = "45px";
+document.getElementById("appthree").style.width = "45px";
+document.getElementById("appthree").style.height = "45px";
+document.getElementById("appone").style.width = "45px";
+document.getElementById("appone").style.height = "45px";
+document.getElementById("apptwo").style.left = "73%";
+document.getElementById("apptwo").style.bottom = "5%";
+document.getElementById("appthree").style.left = "50%";
+document.getElementById("appthree").style.bottom = "5%";
+document.getElementById("appone").style.left = "6%";
+document.getElementById("appone").style.bottom = "5%";
+document.getElementById("apptwo").style.zIndex = "901";
+  document.getElementById("appthree").style.zIndex = "901";
+  document.getElementById("appone").style.zIndex = "901";
+  document.getElementById("appfour").style.transform = "scale(100%)";
+};
+function customenter(){
+document.getElementById("custompage").style.zIndex = "999";
+document.getElementById("custompage").style.opacity = "100%";
+};
+function wallpaperpageenter(){
+document.getElementById("wallpaperpage").style.zIndex = "1000";
+document.getElementById("wallpaperpage").style.opacity = "100%"; 
+};
+function changewallone(){
+document.getElementById("wallonefull").style.opacity = "100%";
+document.getElementById("wallonefull").style.zIndex = "1500";
+
+}
+function aboutenter(){
+document.getElementById("aboutpage").classList.add("active");
+};
+
+
+let starttY = 0;
+document.addEventListener("touchstart", e => {
+  starttY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchend", e => {
+  let deltaY = starttY - e.changedTouches[0].clientY;
+  if (deltaY > 50) {
+    
+    
+    
+    const appfive = document.getElementById("appfive");
+    appfive.classList.remove("active");
+    const appsix = document.getElementById("appsix");
+    appsix.classList.remove("active");
+    const allapps = [, "widgetone" , "appeleven" , "apptwelve" , "appone", "widgetone" , "dock" ,  "apponeicon" , "settingsicon" , "apptwo", "appthree", "appfour", "appfive", "appsix", "appseven", "appeight", "appnine"];
+    allapps.forEach(id => {
+    let app = document.getElementById(id);
+    if (app) {
+    app.style.transform = "scale(1)"; 
+    }
+    });
+    
+    
+    document.getElementById("settings").classList.remove("app-one-iosOpen");
+    void document.getElementById("settings").offsetWidth;
+    document.getElementById("homewallpaper").style.transform = "scale(100%)";
+    const appseven = document.getElementById("appseven");
+    appseven.classList.remove("active");
+    const appeight = document.getElementById("appeight");
+    appeight.classList.remove("active");
+    const appnine = document.getElementById("appnine");
+    appnine.classList.remove("active");
+    const widgetone = document.getElementById("widgetone");
+    widgetone.classList.remove("active");
+    const appeleven = document.getElementById("appeleven");
+    appeleven.classList.remove("active");
+    const apptwelve = document.getElementById("apptwelve");
+    apptwelve.classList.remove("active");
+   document.getElementById("appnine").classList.remove("app-one-iosOpen");
+   void document.getElementById("appnine").offsetWidth;
+  
+   document.getElementById("appsix").classList.remove("app-one-iosOpen");
+   void document.getElementById("appsix").offsetWidth;
+   document.getElementById("apptwelve").classList.remove("app-one-iosOpen");
+   void document.getElementById("apptwelve").offsetWidth;
+   
+   document.getElementById("appeleven").classList.remove("app-one-iosOpen");
+   void document.getElementById("appeleven").offsetWidth;
+   
+   document.getElementById("appsixicon").style.opacity = "100%";
+   document.getElementById("appsixicon").style.transform = "scale(100%)";
+   document.getElementById("appseven").classList.remove("app-one-iosOpen");
+   void document.getElementById("appseven").offsetWidth;
+  
+   document.getElementById("appeight").classList.remove("app-one-iosOpen");
+   void document.getElementById("appeight").offsetWidth;
+    
+    
+    document.getElementById("widgetone").classList.remove("app-one-iosOpen");
+    void document.getElementById("widgetone").offsetWidth;
+    
+    document.getElementById("appone").classList.remove("app-one-iosOpen");
+    void document.getElementById("appone").offsetWidth;
+   
+    document.getElementById("apptwo").classList.remove("app-one-iosOpen");
+    void document.getElementById("apptwo").offsetWidth;
+    
+    document.getElementById("appthree").classList.remove("app-one-iosOpen");
+    void document.getElementById("appthree").offsetWidth;
+    
+    document.getElementById("appfour").classList.remove("app-one-iosOpen");
+    void document.getElementById("appfour").offsetWidth;
+    
+ document.getElementById("custompage").style.opacity = "0%";
+ document.getElementById("lockscreen").style.opacity = "0";
+ document.getElementById("lockscreen").style.zIndex = "1";
+ document.getElementById("homescreen").style.zIndex = "900";
+ document.getElementById("appone").style.width = "50px";
+ document.getElementById("appone").style.height = "50px";
+ document.getElementById("appone").style.borderRadius = "10px";
+ document.getElementById("appone").style.bottom = "5%";
+ document.getElementById("appone").style.backgroundColor = "rgb(36 , 138 , 71)";
+ document.getElementById("appone").style.left = "6%";
+ document.getElementById("appone").style.zIndex = "910";
+ document.getElementById("apptwo").style.transform = "scale(100%)";
+ document.getElementById("appthree").style.transform = "scale(100%)";
+ document.getElementById("appfour").style.transform = "scale(100%)";
+ document.getElementById("apptwo").style.zIndex = "901";
+ document.getElementById("appthree").style.zIndex = "901";
+ document.getElementById("appfour").style.zIndex = "901";
+ document.getElementById("dialer").style.opacity = "0%";
+ document.getElementById("dialer").style.zIndex = "901";
+ 
+ 
+ 
+ 
+ document.getElementById("aboutphonebubble").style.width = "0px";
+ document.getElementById("aboutphonebubble").style.height = "0px";
+ document.getElementById("status-time").style.color = "white";
+ document.getElementById("settings").classList.remove("active");
+ 
+ document.getElementById("custompage").style.opacity = "0%";
+ document.getElementById("custompage").style.zIndex = "1";
+ 
+ document.getElementById("custombubble").style.width = "0px";
+ document.getElementById("custombubble").style.height = "0px";
+ document.getElementById("apptwo").style.backgroundColor = "white";
+ document.getElementById("apptwo").style.width = "50px";
+ document.getElementById("apptwo").style.height = "50px";
+ document.getElementById("apptwo").style.borderRadius = "10px";
+ document.getElementById("apptwo").style.bottom = "5%";
+ document.getElementById("apptwo").style.left = "73%";
+ document.getElementById("apptwo").style.zIndex = "990";
+ document.getElementById("appone").style.transform = "scale(100%)";
+ document.getElementById("appthree").style.transform = "scale(100%)";
+ document.getElementById("appfour").style.transform = "scale(100%)";
+ document.getElementById("appfour").style.zIndex = "901";
+ document.getElementById("appthree").style.zIndex = "901";
+ document.getElementById("appone").style.zIndex = "901";
+ document.getElementById("apponeicon").style.opacity = "100%";
+ document.getElementById("apponeicon").style.transform = "scale(100%)";
+ document.getElementById("settingsicon").style.opacity = "100%";
+ document.getElementById("settingsicon").style.transform = "scale(100%)";
+ document.getElementById("wallpaperpage").style.zIndex = "1";
+ document.getElementById("wallpaperpage").style.opacity = "0%"; 
+ 
+ document.getElementById("appthree").style.width = "50px";
+ document.getElementById("appthree").style.height = "50px";
+ document.getElementById("appthree").style.borderRadius = "10px";
+ document.getElementById("appthree").style.bottom = "5%";
+ document.getElementById("appthree").style.left = "50%";
+ document.getElementById("appthree").zIndex = "909";
+ document.getElementById("apptwo").style.transform = "scale(100%)";
+ document.getElementById("appone").style.transform = "scale(100%)";
+ document.getElementById("appfour").style.transform = "scale(100%)";
+ document.getElementById("apptwo").style.zIndex = "901";
+ document.getElementById("appfour").style.zIndex = "901";
+ document.getElementById("appone").style.zIndex = "901";
+ 
+ document.getElementById("appfour").style.width = "50px";
+ document.getElementById("appfour").style.height = "50px";
+ document.getElementById("appfour").style.borderRadius = "10px";
+ document.getElementById("appfour").style.bottom = "5%";
+ document.getElementById("appfour").style.left = "28%";
+ document.getElementById("appfour").style.zIndex = "910";
+ document.getElementById("apptwo").style.transform = "scale(100%)";
+ document.getElementById("appthree").style.transform = "scale(100%)";
+ document.getElementById("appone").style.transform = "scale(100%)";
+ document.getElementById("apptwo").style.zIndex = "901";
+ document.getElementById("appthree").style.zIndex = "901";
+ document.getElementById("appone").style.zIndex = "901";
+
+    
+    document.getElementById("custompage").style.opacity = "0%";
+    document.getElementById("wallpaperpage").style.opacity = "0%";
+    document.getElementById("aboutpage").classList.remove("active");
+    document.getElementById("homescreen").classList.add("homescreen-unlock");
+    document.getElementById("elevenicon").style.opacity = "100%";
+    document.getElementById("widgetoneicon").style.opacity = "100%";
+    document.getElementById("iconthree").style.opacity = "100%";
+    document.getElementById("messageicon").style.opacity = "100%";
+    document.getElementById("appsevenicon").style.opacity = "100%";
+    document.getElementById("nineicon").style.opacity = "100%"
+    document.getElementById("appeighticon").style.opacity = "100%";
+    document.getElementById("widgettwoicon").style.opacity = "100%";
+  }
+});
+</script>
+</body>
+</html>
+
+
